@@ -1,0 +1,74 @@
+//
+// Created by lucas on 16/10/25.
+//
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#include "package.h"
+
+uint16_t swap_endian16(const uint16_t val)
+{
+    return (val << 8) | (val >> 8);
+}
+
+uint32_t swap_endian32(const uint32_t val)
+{
+    return ((val >> 24) & 0x000000FF) | ((val >> 8) & 0x0000FF00) | ((val << 8) & 0x00FF0000) | ((val << 24) & 0xFF000000);
+}
+
+void read_platform_from_bytes(const void* bytes, Platform* platform)
+{
+    // Skip id and uptime fields
+    bytes += 6;
+
+    memcpy(&platform->rtc_seconds, bytes, sizeof(uint32_t));
+    platform->rtc_seconds = swap_endian32(platform->rtc_seconds);
+}
+
+void read_aocs_from_bytes(const void* bytes, AOCS* aocs)
+{
+    int16_t temp;
+
+    // Skip id and mode fields
+    bytes += 6;
+
+    memcpy(&temp, bytes, sizeof(int16_t));
+    temp = (int16_t)swap_endian16(temp);
+    aocs->sun_vector_x = (float)temp / 16384.;
+    bytes += 2;
+
+    memcpy(&temp, bytes, sizeof(int16_t));
+    temp = (int16_t)swap_endian16(temp);
+    aocs->sun_vector_y = (float)temp / 16384.;
+    bytes += 2;
+
+    memcpy(&temp, bytes, sizeof(int16_t));
+    temp = (int16_t)swap_endian16(temp);
+    aocs->sun_vector_z = (float)temp / 16384.;
+}
+
+int read_package_from_bytes(const void* bytes, Package* package)
+{
+    if (bytes == NULL || package == NULL) {
+        return 1;
+    }
+    // Skip id field
+    bytes += 3;
+
+    read_platform_from_bytes(bytes, &package->platform);
+
+    // Skip unread fields
+    // Platform data is 18 bytes
+    // Memory data is 6 bytes
+    // CDH is 7 bytes
+    // Power data is 18 bytes
+    // Thermal data is 6 bytes
+    bytes += 55;
+
+    read_aocs_from_bytes(bytes, &package->aocs);
+
+    return 0;
+}
