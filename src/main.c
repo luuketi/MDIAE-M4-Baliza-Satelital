@@ -8,6 +8,7 @@
 #include <unistd.h>
 
 #include "package/package.h"
+#include "sorter/sorter.h"
 
 int main(void) {
     Package package;
@@ -22,6 +23,11 @@ int main(void) {
     close(fd);
     const size_t num_elements = sb.st_size / RECORD_SIZE;
     char buffer[RECORD_SIZE];
+
+    ExternalSorter* sorter = sorter_create("TITAraw_tlmy.bin", RECORD_SIZE, num_elements, binary_package_cmp);
+    sorter_run(sorter);
+    sorter_destroy(sorter);
+
     for (size_t i = 0; i < num_elements; i++) {
         fread(buffer, RECORD_SIZE, 1, file);
         read_package_from_bytes(buffer, &package);

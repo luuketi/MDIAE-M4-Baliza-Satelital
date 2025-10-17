@@ -1,5 +1,5 @@
 //
-// Created by lucas on 16/10/25.
+// Created by Lucas Paradisi.
 //
 
 #ifndef M4_TP_FINAL_PACKAGE_H
@@ -25,5 +25,9 @@ typedef struct {
 } Package;
 
 int read_package_from_bytes(const void* bytes, Package* package);
+
+int binary_package_cmp(const void* a, const void* b);
+
+int package_cmp(const Package* pkg1, const Package* pkg2);
 
 #endif //M4_TP_FINAL_PACKAGE_H

@@ -1,5 +1,5 @@
 //
-// Created by lucas on 16/10/25.
+// Created by Lucas Paradisi.
 //
 
 #include <stdio.h>
@@ -71,4 +71,22 @@ int read_package_from_bytes(const void* bytes, Package* package)
     read_aocs_from_bytes(bytes, &package->aocs);
 
     return 0;
+}
+
+int binary_package_cmp(const void* a, const void* b)
+{
+    if (!a || !b) {
+        return 0;
+    }
+
+    Package pkg_a, pkg_b;
+    read_package_from_bytes(a, &pkg_a);
+    read_package_from_bytes(b, &pkg_b);
+
+    return package_cmp(&pkg_a, &pkg_b);
+}
+
+int package_cmp(const Package* pkg1, const Package* pkg2)
+{
+    return pkg1->platform.rtc_seconds - pkg2->platform.rtc_seconds;
 }
