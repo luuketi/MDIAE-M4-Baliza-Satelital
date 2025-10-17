@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -std=c99
 BUILD_DIR = build
 
 MAIN_SRC = src/main.c
-PACKAGE_SRC = src/package/package.c
+PACKAGE_SRC = src/package/package.c src/sorter/sorter.c
 
 $(BUILD_DIR):
 	@mkdir -p $(BUILD_DIR)
