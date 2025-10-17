@@ -90,3 +90,29 @@ int package_cmp(const Package* pkg1, const Package* pkg2)
 {
     return pkg1->platform.rtc_seconds - pkg2->platform.rtc_seconds;
 }
+
+int export_package_headers_to_csv(FILE* file)
+{
+    if (file == NULL) {
+        perror("Error in export_package_headers_to_csv with NULL file");
+        return 1;
+    }
+    fprintf(file, "Timestamp,sun_vector_x,sun_vector_y,sun_vector_z\n");
+    return 0;
+}
+
+int export_package_data_to_csv(const Package* package, FILE* file)
+{
+    if (package == NULL || file == NULL) {
+        perror("Error in export_package_data_to_csv with NULL parameter");
+        return 1;
+    }
+    time_t temp;
+    temp = package->platform.rtc_seconds;
+    const struct tm* time_info_utc = gmtime(&temp);
+    char buffer_utc[20];
+    strftime(buffer_utc, sizeof(buffer_utc), "%Y-%m-%dT%H:%M:%S", time_info_utc);
+    fprintf(file, "%s,%f,%f,%f\n", buffer_utc, package->aocs.sun_vector_x,
+        package->aocs.sun_vector_y, package->aocs.sun_vector_z);
+    return 0;
+}

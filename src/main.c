@@ -28,9 +28,13 @@ int main(void) {
     sorter_run(sorter);
     sorter_destroy(sorter);
 
+    FILE *csv_file = fopen("output.csv", "w");
+    export_package_headers_to_csv(csv_file);
+
     for (size_t i = 0; i < num_elements; i++) {
         fread(buffer, RECORD_SIZE, 1, file);
         read_package_from_bytes(buffer, &package);
+        export_package_data_to_csv(&package, csv_file);
         printf("RTC seconds: %u\n", package.platform.rtc_seconds);
         printf("Sun vector: (%f, %f, %f)\n", package.aocs.sun_vector_x, package.aocs.sun_vector_y, package.aocs.sun_vector_z);
         printf("\n");

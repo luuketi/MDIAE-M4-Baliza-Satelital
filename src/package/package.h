@@ -30,4 +30,8 @@ int binary_package_cmp(const void* a, const void* b);
 
 int package_cmp(const Package* pkg1, const Package* pkg2);
 
+int export_package_headers_to_csv(FILE* file);
+
+int export_package_data_to_csv(const Package* package, FILE* filename);
+
 #endif //M4_TP_FINAL_PACKAGE_H
