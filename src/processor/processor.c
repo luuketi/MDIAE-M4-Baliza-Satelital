@@ -17,10 +17,13 @@ void validate_arguments(const int argc, char* argv[])
 {
     if (argc < 3) {
         printf("Missing filename\n");
-        printf("Usage: %s TITAraw_tlmy.bin output.csv [--remove-duplicates]\n",
-            argv[0]);
-        exit(EXIT_FAILURE);
-    }
+	    printf("Usage: %s TITAraw_tlmy.bin output.csv [ --remove-duplicates | --no-sort ]\n", argv[0]);
+    	exit(EXIT_FAILURE);
+	} else if (argc > 4) {
+        printf("Too many arguments\n");
+    	printf("Usage: %s TITAraw_tlmy.bin output.csv [ --remove-duplicates | --no-sort ]\n", argv[0]);
+	    exit(EXIT_FAILURE);
+	}
 }
 
 long int get_file_size(const char* filename)
@@ -116,6 +119,7 @@ int process(const int argc, char* argv[])
     const char* input_filename = argv[1];
     const char* output_filename = argv[2];
     const bool remove_duplicates = argc == 4 && strcmp(argv[3], "--remove-duplicates") == 0;
+    const bool sort_input_file = argc == 4 && strcmp(argv[3], "--no-sort") != 0;
 
     const long int file_size = get_file_size(input_filename);
     if (file_size == 0) {
@@ -124,9 +128,10 @@ int process(const int argc, char* argv[])
     }
     const size_t num_elements = file_size / RECORD_SIZE;
 
-    sort_file(input_filename, num_elements);
-    read_packages_and_export(input_filename, output_filename, num_elements,
-        remove_duplicates);
+    if (sort_input_file){
+    	sort_file(input_filename, num_elements);
+	}
+    read_packages_and_export(input_filename, output_filename, num_elements, remove_duplicates);
 
     return EXIT_SUCCESS;
 }
