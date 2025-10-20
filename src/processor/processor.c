@@ -119,7 +119,7 @@ int process(const int argc, char* argv[])
     const char* input_filename = argv[1];
     const char* output_filename = argv[2];
     const bool remove_duplicates = argc == 4 && strcmp(argv[3], "--remove-duplicates") == 0;
-    const bool sort_input_file = argc == 4 && strcmp(argv[3], "--no-sort") != 0;
+    const bool sort_input_file = !(argc == 4 && strcmp(argv[3], "--no-sort") == 0);
 
     const long int file_size = get_file_size(input_filename);
     if (file_size == 0) {

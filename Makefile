@@ -1,21 +1,33 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
 BUILD_DIR = build
+COVERAGE_DIR = coverage
 
 MAIN_SRC = src/main.c
 PACKAGE_SRC = src/package/package.c src/sorter/sorter.c src/processor/processor.c
-TEST_SRC = tests/main.c tests/sorter/test_sorter.c
+TEST_SRC = tests/main.c tests/sorter/test_sorter.c tests/processor/test_processor.c
 
 $(BUILD_DIR):
 	@mkdir -p $(BUILD_DIR)
 
+$(COVERAGE_DIR):
+	@mkdir -p $(COVERAGE_DIR)
+
 main: $(BUILD_DIR) $(MAIN_SRC) $(PACKAGE_SRC)
 	$(CC) $(CFLAGS) -o $(BUILD_DIR)/main $(MAIN_SRC) $(PACKAGE_SRC)
 	@echo ""
-	@echo "Run: ./$(BUILD_DIR)/main"
+	@echo "Run: ./$(BUILD_DIR)/main input_file.bin output_file.csv"
 
 # Build and run all tests
-tests: $(BUILD_DIR) $(TEST_SRC) $(PACKAGE_SRC)
-	$(CC) $(CFLAGS) -Isrc -o $(BUILD_DIR)/tests $(TEST_SRC)  $(PACKAGE_SRC)
+tests: $(BUILD_DIR)  $(COVERAGE_DIR) $(TEST_SRC) $(PACKAGE_SRC)
+	$(CC) $(CFLAGS) -fprofile-arcs -ftest-coverage -Isrc -o $(BUILD_DIR)/tests $(TEST_SRC)  $(PACKAGE_SRC)
 	@echo "=== Running All Tests ==="
 	@./$(BUILD_DIR)/tests
+	gcov $(MAIN_SRC) $(PACKAGE_SRC) || gcovr --html --html-details --output $(COVERAGE_DIR)/coverage.html --exclude tests/
+
+# Clean build artifacts
+clean:
+	rm -rf $(BUILD_DIR)
+	rm -rf $(COVERAGE_DIR)
+
+.PHONY: main tests clean help
