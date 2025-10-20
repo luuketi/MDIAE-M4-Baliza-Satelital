@@ -7,4 +7,4 @@
 
 int process(const int argc, char* argv[]);
 
-#endif //MDIAE_M4_TP_FINAL_PROCESSOR_H
+#endif // MDIAE_M4_TP_FINAL_PROCESSOR_H

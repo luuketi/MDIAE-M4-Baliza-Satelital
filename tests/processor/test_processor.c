@@ -102,7 +102,6 @@ int verify_csv_output(const char* filename, size_t expected_records)
     char line[1024];
     size_t line_count = 0;
 
-
     while (fgets(line, sizeof(line), file)) {
         line_count++;
     }
@@ -228,7 +227,6 @@ void test_processor_empty_file()
     const char* input_file = "test_input_empty.bin";
     const char* output_file = "test_output_empty.csv";
 
-
     FILE* file = fopen(input_file, "wb");
     assert(file != NULL);
     fclose(file);
@@ -239,7 +237,6 @@ void test_processor_empty_file()
     int result = process(argc, argv);
 
     assert(result == EXIT_FAILURE);
-
 
     assert(verify_csv_output(output_file, 0) == 0);
 
@@ -258,7 +255,6 @@ void test_processor_record_aligned_file()
     size_t num_records = 7;
 
     create_test_package_file(input_file, num_records);
-
 
     struct stat st;
     assert(stat(input_file, &st) == 0);
@@ -285,7 +281,6 @@ void test_processor_file_sorting_verification()
 
     const char* input_file = "test_input_unsorted.bin";
     const char* output_file = "test_output_sorted.csv";
-
 
     FILE* file = fopen(input_file, "wb");
     assert(file != NULL);
@@ -314,7 +309,6 @@ void test_processor_file_sorting_verification()
 
     assert(result == EXIT_SUCCESS);
 
-
     file = fopen(input_file, "rb");
     assert(file != NULL);
 
@@ -334,7 +328,6 @@ void test_processor_file_sorting_verification()
 
     fclose(file);
 
-
     assert(verify_csv_output(output_file, num_records + 1));
 
     unlink(input_file);
@@ -350,16 +343,13 @@ void test_processor_remove_duplicates_argument_parsing()
     const char* input_file = "test_input_args.bin";
     const char* output_file = "test_output_args.csv";
 
-
     create_test_package_file(input_file, 3);
-
 
     char* argv_with_flag[] = { "program_name", (char*)input_file, (char*)output_file, "--remove-duplicates" };
     int argc_with_flag = 4;
 
     int result = process(argc_with_flag, argv_with_flag);
     assert(result == EXIT_SUCCESS);
-
 
     assert(verify_csv_output(output_file, 4));
 
@@ -376,9 +366,7 @@ void test_processor_no_duplicates_with_flag()
     const char* input_file = "test_input_no_dups.bin";
     const char* output_file = "test_output_no_dups.csv";
 
-
     create_test_package_file(input_file, 5);
-
 
     char* argv[] = { "program_name", (char*)input_file, (char*)output_file, "--remove-duplicates" };
     int argc = 4;
@@ -386,7 +374,6 @@ void test_processor_no_duplicates_with_flag()
     int result = process(argc, argv);
 
     assert(result == EXIT_SUCCESS);
-
 
     assert(verify_csv_output(output_file, 6)); // 5 data records + 1 header
 
@@ -402,7 +389,6 @@ void test_processor_consecutive_duplicates()
 
     const char* input_file = "test_input_mixed_dups.bin";
     const char* output_file = "test_output_mixed_dups.csv";
-
 
     FILE* file = fopen(input_file, "wb");
     assert(file != NULL);
@@ -429,14 +415,12 @@ void test_processor_consecutive_duplicates()
     }
     fclose(file);
 
-
     char* argv[] = { "program_name", (char*)input_file, (char*)output_file, "--remove-duplicates" };
     int argc = 4;
 
     int result = process(argc, argv);
 
     assert(result == EXIT_SUCCESS);
-
 
     assert(verify_csv_output(output_file, 5)); // 4 data records + 1 header
 
@@ -453,7 +437,6 @@ void test_processor_invalid_remove_duplicates_flag()
     const char* input_file = "test_input_invalid_flag.bin";
     const char* output_file = "test_output_invalid_flag.csv";
 
-
     create_test_binary_file_with_duplicates(input_file);
 
     char* argv[] = { "program_name", (char*)input_file, (char*)output_file, "--remove-" };
@@ -461,7 +444,6 @@ void test_processor_invalid_remove_duplicates_flag()
 
     int result = process(argc, argv);
     assert(result == EXIT_SUCCESS);
-
 
     size_t data_lines = count_csv_data_lines(output_file);
     assert(data_lines == 5);
@@ -512,8 +494,7 @@ void test_processor_no_sort_flag()
 
     for (size_t i = 0; i < num_records; i++) {
         fread(record, 1, RECORD_SIZE, file);
-        uint32_t timestamp = ((uint32_t)record[9] << 24) | ((uint32_t)record[10] << 16) |
-                           ((uint32_t)record[11] << 8) | (uint32_t)record[12];
+        uint32_t timestamp = ((uint32_t)record[9] << 24) | ((uint32_t)record[10] << 16) | ((uint32_t)record[11] << 8) | (uint32_t)record[12];
 
         assert(timestamp == timestamps[i]);
     }
@@ -526,7 +507,6 @@ void test_processor_no_sort_flag()
 
     printf("✓ No sort flag test passed\n");
 }
-
 
 void run_tests_processor()
 {
@@ -542,7 +522,7 @@ void run_tests_processor()
     test_processor_no_duplicates_with_flag();
     test_processor_consecutive_duplicates();
     test_processor_invalid_remove_duplicates_flag();
-	test_processor_no_sort_flag();
+    test_processor_no_sort_flag();
 
-	printf("\n✓ All processor function tests passed!\n");
+    printf("\n✓ All processor function tests passed!\n");
 }

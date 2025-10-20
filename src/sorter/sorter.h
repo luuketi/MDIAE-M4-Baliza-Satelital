@@ -24,4 +24,4 @@ void sorter_run(ExternalSorter* s);
 
 void sorter_destroy(ExternalSorter* s);
 
-#endif //M4_TP_FINAL_SORTER_H
+#endif // M4_TP_FINAL_SORTER_H

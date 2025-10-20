@@ -4,11 +4,11 @@
 
 #include <stdlib.h>
 
-#include "sorter/test_sorter.h"
-#include "processor/test_processor.h"
 #include "package/test_binary_package_cmp.h"
-#include "package/test_read_package_from_bytes.h"
 #include "package/test_export_package_to_csv.h"
+#include "package/test_read_package_from_bytes.h"
+#include "processor/test_processor.h"
+#include "sorter/test_sorter.h"
 
 int main()
 {

@@ -7,4 +7,4 @@
 
 void run_tests_processor();
 
-#endif //MDIAE_M4_TP_FINAL_TEST_PROCESSOR_H
+#endif // MDIAE_M4_TP_FINAL_TEST_PROCESSOR_H

@@ -103,14 +103,11 @@ void test_binary_package_cmp_null_pointers()
     unsigned char package[RECORD_SIZE];
     create_test_package_bytes(package, 1000);
 
-
     int result1 = binary_package_cmp(NULL, package);
     assert(result1 == 0);
 
-
     int result2 = binary_package_cmp(package, NULL);
     assert(result2 == 0);
-
 
     int result3 = binary_package_cmp(NULL, NULL);
     assert(result3 == 0);

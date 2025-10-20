@@ -50,7 +50,6 @@ void test_read_package_from_bytes_valid_data()
     int result = read_package_from_bytes(test_bytes, &package);
     printf("Function returned: %d\n", result);
 
-
     assert(result == 0);
 
     assert(package.platform.rtc_seconds == 1000);
@@ -70,7 +69,6 @@ void test_read_package_from_bytes_null_bytes()
     int result = read_package_from_bytes(NULL, &package);
     printf("Function returned with NULL bytes: %d\n", result);
 
-
     assert(result == 1);
 
     printf("✓ Null bytes pointer test passed\n");
@@ -86,7 +84,6 @@ void test_read_package_from_bytes_null_package()
     int result = read_package_from_bytes(test_bytes, NULL);
     printf("Function returned with NULL package: %d\n", result);
 
-
     assert(result == 1);
 
     printf("✓ Null package pointer test passed\n");
@@ -98,7 +95,6 @@ void test_read_package_from_bytes_both_null()
 
     int result = read_package_from_bytes(NULL, NULL);
     printf("Function returned with both NULL: %d\n", result);
-
 
     assert(result == 1);
 
@@ -117,9 +113,7 @@ void test_read_package_from_bytes_zero_data()
     int result = read_package_from_bytes(test_bytes, &package);
     printf("Function returned with zero data: %d\n", result);
 
-
     assert(result == 0);
-
 
     assert(package.platform.rtc_seconds == 0);
     assert(package.aocs.sun_vector_x == 0.0f);
@@ -138,17 +132,14 @@ void test_read_package_from_bytes_consistency()
 
     create_test_package_bytes_detailed(test_bytes, 2000, 32768, -16384, 8192);
 
-
     int result1 = read_package_from_bytes(test_bytes, &package1);
     int result2 = read_package_from_bytes(test_bytes, &package2);
 
     printf("First read returned: %d, Second read returned: %d\n", result1,
         result2);
 
-
     assert(result1 == 0);
     assert(result2 == 0);
-
 
     int cmp_result = package_cmp(&package1, &package2);
     printf("Package comparison result: %d\n", cmp_result);
@@ -174,10 +165,8 @@ void test_read_package_from_bytes_different_data()
     printf("First read returned: %d, Second read returned: %d\n", result1,
         result2);
 
-
     assert(result1 == 0);
     assert(result2 == 0);
-
 
     int cmp_result = package_cmp(&package1, &package2);
     printf("Package comparison result: %d (should be non-zero)\n", cmp_result);

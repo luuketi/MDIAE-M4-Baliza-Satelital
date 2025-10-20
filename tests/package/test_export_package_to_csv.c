@@ -55,12 +55,10 @@ void test_export_package_headers_to_csv()
     assert(export_package_headers_to_csv(file) == 0);
     fclose(file);
 
-
     char* content = read_file_content(test_filename);
     assert(content != NULL);
 
     printf("Headers written: %s", content);
-
 
     const char* expected_header = "Timestamp,sun_vector_x,sun_vector_y,sun_vector_z\n";
     assert(strcmp(content, expected_header) == 0);
@@ -146,19 +144,15 @@ void test_export_package_data_to_csv_extreme_values()
     FILE* file = fopen(test_filename, "w");
     assert(file != NULL);
 
-
     Package package = create_test_package(2147483647, 999.999f, -999.999f, 0.000001f);
 
     export_package_data_to_csv(&package, file);
     fclose(file);
 
-
     char* content = read_file_content(test_filename);
     assert(content != NULL);
 
     printf("Data written: %s", content);
-
-
 
     assert(strstr(content, "999.999") != NULL);
     assert(strstr(content, "-999.999") != NULL);
@@ -177,9 +171,7 @@ void test_export_package_data_to_csv_multiple_packages()
     FILE* file = fopen(test_filename, "w");
     assert(file != NULL);
 
-
     export_package_headers_to_csv(file);
-
 
     Package package1 = create_test_package(1609459200, 1.0f, 0.0f, 0.0f);
     Package package2 = create_test_package(1609459260, 0.0f, 1.0f, 0.0f);
@@ -190,7 +182,6 @@ void test_export_package_data_to_csv_multiple_packages()
     export_package_data_to_csv(&package3, file);
 
     fclose(file);
-
 
     char* content = read_file_content(test_filename);
     assert(content != NULL);
@@ -248,13 +239,11 @@ void test_csv_format_consistency()
     FILE* file = fopen(test_filename, "w");
     assert(file != NULL);
 
-
     export_package_headers_to_csv(file);
     Package package = create_test_package(1609459200, 1.234f, -5.678f, 9.012f);
     export_package_data_to_csv(&package, file);
 
     fclose(file);
-
 
     char* content = read_file_content(test_filename);
     assert(content != NULL);

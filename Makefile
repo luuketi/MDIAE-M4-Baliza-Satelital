@@ -34,7 +34,7 @@ clean:
 	rm -rf $(COVERAGE_DIR)
 
 format:
-	clang-format -i --style=Webkit $(find src tests | grep -E ".*(\.c|\.h)$")
+	clang-format -i --style=Webkit $$(find src tests -name "*.c" -o -name "*.h")
 
 # Help target
 help:
