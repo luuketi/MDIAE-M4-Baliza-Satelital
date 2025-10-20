@@ -474,6 +474,60 @@ void test_processor_invalid_remove_duplicates_flag()
     printf("✓ Invalid remove duplicates flag variations test passed\n");
 }
 
+void test_processor_no_sort_flag()
+{
+    printf("Testing processor with --no-sort flag...\n");
+
+    const char* input_file = "test_input_no_sort.bin";
+    const char* output_file = "test_output_no_sort.csv";
+
+    FILE* file = fopen(input_file, "wb");
+    assert(file != NULL);
+
+    unsigned char record[RECORD_SIZE];
+    uint32_t timestamps[] = { 5000, 2000, 8000, 1000, 6000 };
+    size_t num_records = sizeof(timestamps) / sizeof(timestamps[0]);
+
+    for (size_t i = 0; i < num_records; i++) {
+        memset(record, 0, RECORD_SIZE);
+
+        // Set timestamp at position 9 (big-endian)
+        record[9] = (timestamps[i] >> 24) & 0xFF;
+        record[10] = (timestamps[i] >> 16) & 0xFF;
+        record[11] = (timestamps[i] >> 8) & 0xFF;
+        record[12] = timestamps[i] & 0xFF;
+
+        fwrite(record, 1, RECORD_SIZE, file);
+    }
+    fclose(file);
+
+    char* argv[] = { "program_name", (char*)input_file, (char*)output_file, "--no-sort" };
+    int argc = 4;
+
+    int result = process(argc, argv);
+    assert(result == EXIT_SUCCESS);
+
+    file = fopen(input_file, "rb");
+    assert(file != NULL);
+
+    for (size_t i = 0; i < num_records; i++) {
+        fread(record, 1, RECORD_SIZE, file);
+        uint32_t timestamp = ((uint32_t)record[9] << 24) | ((uint32_t)record[10] << 16) |
+                           ((uint32_t)record[11] << 8) | (uint32_t)record[12];
+
+        assert(timestamp == timestamps[i]);
+    }
+
+    fclose(file);
+    assert(verify_csv_output(output_file, num_records + 1));
+
+    unlink(input_file);
+    unlink(output_file);
+
+    printf("✓ No sort flag test passed\n");
+}
+
+
 void run_tests_processor()
 {
     printf("Running processor function tests...\n\n");
@@ -488,6 +542,7 @@ void run_tests_processor()
     test_processor_no_duplicates_with_flag();
     test_processor_consecutive_duplicates();
     test_processor_invalid_remove_duplicates_flag();
+	test_processor_no_sort_flag();
 
-    printf("\n✓ All processor function tests passed!\n");
+	printf("\n✓ All processor function tests passed!\n");
 }
