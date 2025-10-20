@@ -5,7 +5,7 @@ COVERAGE_DIR = coverage
 
 MAIN_SRC = src/main.c
 PACKAGE_SRC = src/package/package.c src/sorter/sorter.c src/processor/processor.c
-TEST_SRC = tests/main.c tests/sorter/test_sorter.c tests/processor/test_processor.c
+TEST_SRC = tests/main.c tests/sorter/test_sorter.c tests/processor/test_processor.c tests/package/test_binary_package_cmp.c tests/package/test_export_package_to_csv.c tests/package/test_read_package_from_bytes.c
 
 $(BUILD_DIR):
 	@mkdir -p $(BUILD_DIR)

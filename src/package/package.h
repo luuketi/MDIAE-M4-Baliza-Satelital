@@ -34,4 +34,8 @@ int export_package_headers_to_csv(FILE* file);
 
 int export_package_data_to_csv(const Package* package, FILE* filename);
 
+uint16_t swap_endian16(const uint16_t val);
+
+uint32_t swap_endian32(const uint32_t val);
+
 #endif //M4_TP_FINAL_PACKAGE_H
