@@ -1,3 +1,4 @@
+
 //
 // Created by Lucas Paradisi.
 //
@@ -13,6 +14,12 @@
 #include "../package/package.h"
 #include "../sorter/sorter.h"
 
+/**
+ * Validates command line arguments for the satellite telemetry processor
+ * Ensures the correct number of arguments are provided and displays usage information
+ * @param argc Number of command line arguments
+ * @param argv Array of command line argument strings
+ */
 void validate_arguments(const int argc, char* argv[])
 {
     if (argc < 3) {
@@ -26,6 +33,11 @@ void validate_arguments(const int argc, char* argv[])
     }
 }
 
+/**
+ * Gets the size of a file in bytes
+ * @param filename Path to the file to measure
+ * @return File size in bytes, exits on error
+ */
 long int get_file_size(const char* filename)
 {
     const int fd = open(filename, O_RDWR);
@@ -43,6 +55,11 @@ long int get_file_size(const char* filename)
     return sb.st_size;
 }
 
+/**
+ * Opens a binary file for reading
+ * @param filename Path to the binary file to open
+ * @param file Pointer to FILE pointer that will be set to the opened file
+ */
 void open_binary_file(const char* filename, FILE** file)
 {
     *file = fopen(filename, "rb");
@@ -51,6 +68,12 @@ void open_binary_file(const char* filename, FILE** file)
         exit(EXIT_FAILURE);
     }
 }
+
+/**
+ * Opens a CSV file for writing
+ * @param filename Path to the CSV file to create/open
+ * @param file Pointer to FILE pointer that will be set to the opened file
+ */
 void open_csv_file(const char* filename, FILE** file)
 {
     *file = fopen(filename, "w");
@@ -60,6 +83,14 @@ void open_csv_file(const char* filename, FILE** file)
     }
 }
 
+/**
+ * Reads telemetry packages from binary file and exports them to CSV
+ * Processes satellite telemetry data, optionally removes duplicates, and writes to CSV format
+ * @param input_filename Path to the input binary telemetry file
+ * @param output_filename Path to the output CSV file
+ * @param num_elements Number of telemetry packages to process
+ * @param remove_duplicates Flag to enable duplicate removal during processing
+ */
 void read_packages_and_export(const char* input_filename,
     const char* output_filename,
     const size_t num_elements,
@@ -102,6 +133,13 @@ void read_packages_and_export(const char* input_filename,
     fclose(csv_file);
 }
 
+/**
+ * Sorts a binary telemetry file using external sorting algorithm
+ * Creates an external sorter to handle large files that may not fit in memory,
+ * sorts the records by timestamp, and updates the file in place
+ * @param filename Path to the binary file to sort
+ * @param num_elements Number of telemetry records in the file
+ */
 void sort_file(const char* filename, const size_t num_elements)
 {
     ExternalSorter* sorter = sorter_create(filename, RECORD_SIZE, num_elements, binary_package_cmp);
@@ -113,13 +151,29 @@ void sort_file(const char* filename, const size_t num_elements)
     sorter_destroy(sorter);
 }
 
-int process(const int argc, char* argv[])
+/**
+ * Main processing function that orchestrates the entire telemetry processing workflow
+ * @param argc Number of command line arguments
+ * @param argv Array of command line argument strings
+ * @return 0 on success, exits on error
+ */
+int process(int argc, char* argv[])
 {
     validate_arguments(argc, argv);
+
     const char* input_filename = argv[1];
     const char* output_filename = argv[2];
-    const bool remove_duplicates = argc == 4 && strcmp(argv[3], "--remove-duplicates") == 0;
-    const bool sort_input_file = !(argc == 4 && strcmp(argv[3], "--no-sort") == 0);
+
+    // Parse optional flags
+    bool remove_duplicates = false;
+    bool sort_input_file = true;
+    if (argc == 4) {
+        if (strcmp(argv[3], "--remove-duplicates") == 0) {
+            remove_duplicates = true;
+        } else if (strcmp(argv[3], "--no-sort") == 0) {
+            sort_input_file = false;
+        }
+    }
 
     const long int file_size = get_file_size(input_filename);
     if (file_size == 0) {
